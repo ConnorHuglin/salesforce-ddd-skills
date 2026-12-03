@@ -1,0 +1,9 @@
+{
+  "name": "salesforce-ddd",
+  "description": "Domain-driven design standards for Salesforce: architecture, Apex, trigger, LWC, SOQL/DML, test and packaging rules, plus domain modeling, code review, debug, feature planning, packaging and multi-agent skills.",
+  "version": "1.0.0",
+  "author": { "name": "Connor Huglin" },
+  "repository": "https://github.com/ConnorHuglin/salesforce-ddd-skills",
+  "license": "MIT",
+  "keywords": ["salesforce", "apex", "lwc", "domain-driven-design", "ddd", "ai-agents"]
+}

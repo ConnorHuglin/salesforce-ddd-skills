@@ -1,0 +1,34 @@
+name: Check standards
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate standards and generated outputs
+        run: bash scripts/check.sh
+      - name: Install and uninstall into a temporary home
+        run: |
+          export HOME="$(mktemp -d)"
+          bash scripts/install.sh --tools claude,codex,cursor,copilot
+          test -f "$HOME/.claude/rules/sf-ddd/ddd-architecture.md"
+          test -f "$HOME/.agents/skills/sf-code-review/SKILL.md"
+          grep -q 'salesforce-ddd:start' "$HOME/.codex/AGENTS.md"
+          test -f "$HOME/.cursor/plugins/local/salesforce-ddd/.cursor-plugin/plugin.json"
+          test -f "$HOME/.copilot/instructions/sf-ddd/ddd-architecture.instructions.md"
+          bash scripts/uninstall.sh --tools copilot
+          test -f "$HOME/.agents/skills/sf-code-review/SKILL.md"
+          bash scripts/uninstall.sh
+          test ! -e "$HOME/.claude/rules/sf-ddd"
+          test ! -e "$HOME/.codex/AGENTS.md"
+          test ! -e "$HOME/.cursor/plugins/local/salesforce-ddd"
+          test ! -e "$HOME/.copilot/instructions/sf-ddd"
+          test ! -e "$HOME/.agents/skills/sf-code-review"

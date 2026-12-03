@@ -1,0 +1,14 @@
+{
+  "name": "salesforce-ddd-skills",
+  "owner": { "name": "Connor Huglin" },
+  "metadata": {
+    "description": "Domain-driven design rules and skills for Salesforce development in Cursor"
+  },
+  "plugins": [
+    {
+      "name": "salesforce-ddd",
+      "source": "standards",
+      "description": "Salesforce DDD standards: rules and skills for bounded contexts, Apex, triggers, LWC, tests and packaging"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+name: Salesforce DDD review standards
+description: >
+  Builds pull request review instructions from the sf-code-review skill and the rules in
+  standards/, for an AI pull request reviewer in another repository's workflow.
+
+outputs:
+  instructions:
+    description: Review instructions text (skill checklist plus rules, each labelled with the files it applies to)
+    value: ${{ steps.build.outputs.instructions }}
+  digest:
+    description: sha256 of the instructions, to trace a review back to the standards version used
+    value: ${{ steps.build.outputs.digest }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build review instructions
+      id: build
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/build-instructions.sh"
