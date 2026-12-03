@@ -67,7 +67,8 @@ for rule in "$ROOT"/standards/rules/*.md; do
 done
 grep -q 'Production is forbidden' "$out/codex/AGENTS.block.md" || fail "build: Codex block must contain the production rule"
 
-review="$(bash "$ROOT/.github/actions/review-standards/build-instructions.sh" 2> /dev/null)"
+GITHUB_OUTPUT= bash "$ROOT/.github/actions/review-standards/build-instructions.sh" "$out/review.md" 2> /dev/null
+review="$(cat "$out/review.md")"
 for rule in "$ROOT"/standards/rules/*.md; do
   grep -qF "## Rule: $(basename "$rule" .md)" <<< "$review" || fail "review bundle: missing rule $(basename "$rule" .md)"
 done
